@@ -14,16 +14,18 @@ concurrency:
   group: ai-agent-${{ github.event.issue.number || inputs.issue_number }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+  issues: read
+
 jobs:
   run-agent:
     name: "AI Agent"
     if: >-
       github.event_name == 'workflow_dispatch' ||
       contains(github.event.issue.labels.*.name, 'ai:task') ||
-      contains(github.event.issue.labels.*.name, 'ai-github-runner') ||
       contains(github.event.issue.labels.*.name, 'ai-cloud-run') ||
       contains(github.event.issue.labels.*.name, 'ai:cloud-run')
     uses: SeboKnt/caasHarness/.github/workflows/reusable-agent.yml@main
-    secrets: inherit
     with:
-      test_command: "" # Optional: e.g. "./run_tests.sh" or "npm test"
+      test_command: ""
